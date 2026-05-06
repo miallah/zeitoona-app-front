@@ -1,0 +1,263 @@
+/* Scoped to Supermarket Page Only */
+.supermarket-details-page {
+  background-color: #f7eded;
+  /* Light reddish grey */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.supermarket-details-page .supermarket-details-container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 20px;
+  width: 100%;
+  flex: 1;
+}
+
+/* Header Tags */
+.supermarket-details-page .supermarket-header-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.supermarket-details-page .send-message-btn {
+  background-color: #c1434c;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-left: 40px;
+}
+
+.supermarket-details-page .supermarket-tags {
+  display: flex;
+  gap: 15px;
+  margin-right: 40px;
+}
+
+.supermarket-details-page .tag-store {
+  background-color: rgba(193, 67, 76, 0.8) !important;
+  backdrop-filter: blur(15px) !important;
+  -webkit-backdrop-filter: blur(15px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  color: white !important;
+  padding: 8px 30px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.supermarket-details-page .tag-name {
+  background-color: rgba(0, 0, 0, 0.55) !important;
+  backdrop-filter: blur(15px) !important;
+  -webkit-backdrop-filter: blur(15px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  color: white !important;
+  padding: 8px 45px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 16px;
+  text-transform: capitalize;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Main Info Board */
+.supermarket-details-page .supermarket-info-board {
+  background-color: rgba(193, 67, 76, 0.4);
+  border-radius: 50px;
+  padding: 30px 40px;
+  margin-bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.supermarket-details-page .info-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.supermarket-details-page .info-pill {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: white !important;
+  padding: 6px 20px;
+  border-radius: 30px;
+  font-weight: bold;
+  font-size: 14px;
+  min-width: 120px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.supermarket-details-page .info-status-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: white;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.supermarket-details-page .icon-subtext {
+  font-size: 8px;
+  font-weight: bold;
+  margin-top: 2px;
+}
+
+.supermarket-details-page .row-icon {
+  color: white !important;
+  font-size: 24px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.supermarket-details-page .info-divider {
+  width: 100%;
+  height: 2px;
+  background-color: white;
+  opacity: 0.2;
+  margin: 5px 0;
+}
+
+.supermarket-details-page .bottom-row {
+  justify-content: center;
+  gap: 30px;
+}
+
+/* Images Section */
+.supermarket-details-page .supermarket-image-section {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.supermarket-details-page .supermarket-image-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  width: 100%;
+}
+
+.supermarket-details-page .supermarket-main-img-box {
+  width: 100%;
+  height: 220px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(193, 67, 76, 0.2);
+}
+
+.supermarket-details-page .supermarket-main-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.supermarket-details-page .nav-arrow {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #1a472a;
+  font-size: 24px;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.supermarket-details-page .nav-arrow:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+/* Bottom Action */
+.supermarket-details-page .supermarket-bottom-action {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.supermarket-details-page .supermarket-store-btn {
+  background-color: #c1434c;
+  color: white;
+  border: none;
+  width: 80%;
+  padding: 15px;
+  border-radius: 15px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.supermarket-details-page .supermarket-store-btn:hover {
+  background-color: #a83a42;
+  transform: translateY(-2px);
+}
+
+/* Location Section */
+.supermarket-details-page .location-section {
+  padding: 30px 20px 80px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.supermarket-details-page .location-card {
+  width: 100%;
+  max-width: 600px;
+  background: rgba(193, 67, 76, 0.4);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 40px;
+  padding: 30px;
+  color: white;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.supermarket-details-page .location-card h2 {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.supermarket-details-page .map-wrapper {
+  width: 100%;
+  height: 280px;
+  border-radius: 30px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.supermarket-details-page .uni-map-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

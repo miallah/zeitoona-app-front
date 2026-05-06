@@ -1,0 +1,482 @@
+/* ============================================================
+   Marouf Details Page Styling - SCOPED to .marouf-details-page
+   Colors: Gold (#ac8e57), Premium Glass
+   Style: Professional Glassmorphism
+============================================================ */
+
+.marouf-details-page {
+  background: radial-gradient(circle at top left, #f8f8f4, transparent 40%),
+              radial-gradient(circle at bottom right, #dcdcd8, transparent 40%),
+              #efefe9;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+}
+
+[data-theme='dark'] .marouf-details-page {
+  background: radial-gradient(circle at top left, #1a1a1a, transparent 40%),
+              radial-gradient(circle at bottom right, #0a0a0a, transparent 40%),
+              #080808;
+}
+
+/* Scoped Hero Section Overrides */
+.marouf-details-page .hero-overlay {
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.marouf-details-page .marouf-details-container {
+  max-width: 1200px;
+  margin: 0 auto 60px auto;
+  padding: 0 20px;
+  width: 100%;
+  flex: 1;
+  position: relative;
+  z-index: 5;
+}
+
+/* Filter Bar - Global Style */
+.marouf-details-page .filter-bar-container {
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 60px;
+  padding: 20px 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 980px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  gap: 15px;
+  margin: 0 auto;
+}
+
+[data-theme='dark'] .marouf-details-page .filter-bar-container {
+  background: rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.marouf-details-page .filter-bar-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.marouf-details-page .filter-bar-item select,
+.marouf-details-page .filter-search-input {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  border: none;
+  border-radius: 20px;
+  padding: 8px 15px;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  text-align: right;
+  direction: rtl;
+}
+
+.marouf-details-page .filter-bar-item.has-icon {
+  position: relative;
+}
+
+.marouf-details-page .filter-bar-item.has-icon svg {
+  position: absolute;
+  left: 12px;
+  color: #ccc;
+  font-size: 10px;
+  pointer-events: none;
+}
+
+.marouf-details-page .search-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.marouf-details-page .search-icon {
+  position: absolute;
+  left: 15px;
+  color: white;
+  font-size: 18px;
+}
+
+/* Header Section & Actions */
+.marouf-details-page .marouf-header-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+  padding: 0 10px;
+}
+
+.marouf-details-page .send-message-btn {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--text-color);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 10px 24px;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+[data-theme='dark'] .marouf-details-page .send-message-btn {
+  background: rgba(0, 0, 0, 0.3);
+  color: white;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.marouf-details-page .send-message-btn:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.marouf-details-page .marouf-tags {
+  display: flex;
+  gap: 12px;
+}
+
+.marouf-details-page .tag-store {
+  background: rgba(172, 142, 87, 0.8);
+  backdrop-filter: blur(14px);
+  color: white;
+  padding: 10px 35px;
+  border-radius: 24px;
+  font-weight: bold;
+  font-size: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.marouf-details-page .tag-name {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(14px);
+  color: var(--text-color);
+  padding: 10px 45px;
+  border-radius: 24px;
+  font-weight: bold;
+  font-size: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+[data-theme='dark'] .marouf-details-page .tag-name {
+  background: rgba(0, 0, 0, 0.3);
+  color: white;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Main Info Board - Premium Glass */
+.marouf-details-page .marouf-info-board {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 40px;
+  padding: 35px 50px;
+  margin-bottom: 45px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.05);
+}
+
+[data-theme='dark'] .marouf-details-page .marouf-info-board {
+  background: rgba(0, 0, 0, 0.4);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.marouf-details-page .info-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.marouf-details-page .info-pill {
+  background: rgba(172, 142, 87, 0.8);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 8px 24px;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 15px;
+  min-width: 140px;
+  text-align: center;
+}
+
+.marouf-details-page .info-status-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--text-color);
+  font-size: 24px;
+  line-height: 1;
+}
+
+[data-theme='dark'] .marouf-details-page .info-status-icon {
+  color: white;
+}
+
+.marouf-details-page .icon-subtext {
+  font-size: 9px;
+  font-weight: 800;
+  margin-top: 4px;
+  color: #ac8e57;
+  letter-spacing: 1px;
+}
+
+.marouf-details-page .row-icon {
+  color: #ac8e57;
+  font-size: 26px;
+}
+
+.marouf-details-page .info-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.1), transparent);
+  margin: 5px 0;
+}
+
+/* Images Section */
+.marouf-details-page .marouf-image-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 50px;
+  position: relative;
+}
+
+.marouf-details-page .marouf-image-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  width: 100%;
+}
+
+.marouf-details-page .marouf-main-img-box {
+  width: 100%;
+  height: 260px;
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.marouf-details-page .marouf-main-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.marouf-details-page .nav-arrow {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  font-size: 24px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.marouf-details-page .nav-arrow:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+/* Bottom CTA */
+.marouf-details-page .marouf-bottom-action {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 60px;
+}
+
+.marouf-details-page .marouf-store-btn {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(14px);
+  color: var(--text-color);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  width: 80%;
+  padding: 15px;
+  border-radius: 15px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  transition: all 0.4s ease;
+}
+
+[data-theme='dark'] .marouf-details-page .marouf-store-btn {
+  background: rgba(0, 0, 0, 0.3);
+  color: white;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.marouf-details-page .marouf-store-btn:hover {
+  background: #ac8e57;
+  color: white;
+  transform: translateY(-4px);
+  box-shadow: 0 15px 40px rgba(172, 142, 87, 0.4);
+}
+
+/* Location Card - Premium Glass */
+.marouf-details-page .location-section {
+  padding: 20px 0 60px 0;
+  display: flex;
+  justify-content: center;
+}
+
+.marouf-details-page .location-card {
+  width: 100%;
+  max-width: 600px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 40px;
+  padding: 40px;
+  color: var(--text-color);
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.05);
+}
+
+[data-theme='dark'] .marouf-details-page .location-card {
+  background: rgba(0, 0, 0, 0.4);
+  color: white;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.marouf-details-page .location-card:hover {
+  transform: translateY(-4px);
+}
+
+.marouf-details-page .location-card h2 {
+  font-size: 36px;
+  font-weight: 800;
+  margin-bottom: 12px;
+  color: #ac8e57;
+}
+
+.marouf-details-page .location-card .loc-desc {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.marouf-details-page .location-card .loc-address {
+  font-size: 15px;
+  color: rgba(0, 0, 0, 0.6);
+  margin-bottom: 30px;
+}
+
+[data-theme='dark'] .marouf-details-page .location-card .loc-address {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.marouf-details-page .map-wrapper {
+  width: 100%;
+  height: 320px;
+  border-radius: 30px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.marouf-details-page .uni-map-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Robot Icon Overrides */
+.marouf-details-page .ai-robot {
+  position: fixed;
+  bottom: 30px;
+  left: 30px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  z-index: 2000;
+}
+
+.marouf-details-page .robot-icon {
+  font-size: 60px;
+  color: #ac8e57;
+}
+
+/* Animations - Scoped */
+.marouf-details-page .animate-on-scroll {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.marouf-details-page .animate-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive Overrides */
+@media (max-width: 768px) {
+  .marouf-details-page .filter-bar-container {
+    padding: 15px;
+    border-radius: 30px;
+    flex-wrap: wrap;
+  }
+
+  .marouf-details-page .marouf-header-actions {
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .marouf-details-page .send-message-btn {
+    width: 100%;
+  }
+  
+  .marouf-details-page .marouf-tags {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .marouf-details-page .marouf-image-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .marouf-details-page .marouf-main-img-box {
+    height: 300px;
+  }
+  
+  .marouf-details-page .marouf-info-board {
+    padding: 25px;
+    border-radius: 30px;
+  }
+  
+  .marouf-details-page .info-pill {
+    min-width: 100%;
+  }
+}

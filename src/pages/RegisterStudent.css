@@ -1,0 +1,467 @@
+.reg-page {
+  width: calc(100% - 20px);
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+  margin: 10px;
+  border-radius: 20px;
+  overflow: hidden;
+  direction: rtl;
+}
+
+.reg-overlay {
+  width: 100%;
+  min-height: 100vh;
+  background: rgba(0, 0, 0, 0.31);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.login-navbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px 24px;
+  background: transparent;
+  direction: rtl;
+  opacity: 1;
+}
+
+.login-profile .profile-icon {
+  color: white;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.login-nav-links {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+}
+
+.login-nav-links li {
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+
+.login-nav-links li:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.back-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.back-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.back-icon {
+  color: white;
+  font-size: 16px;
+}
+
+/* ← أسماء خاصة بـ RegisterStudent عشان ما تتعارض مع Login */
+.rs-container {
+  position: relative;
+  overflow: hidden;
+  width: 1100px;
+  max-width: 95%;
+  min-height: 520px;
+  margin-top: 30px;
+  direction: ltr;
+}
+
+.rs-form,
+.rs-logo {
+  position: absolute;
+  top: 0;
+  width: 42%;
+  height: 100%;
+}
+
+@keyframes formSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(80px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.rs-form {
+  background: rgba(253, 253, 253, 0.15);
+  backdrop-filter: blur(20px) saturate(200%);
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 36px;
+  direction: rtl;
+  opacity: 0;
+  animation: formSlideIn 0.8s cubic-bezier(0.68, -0.15, 0.27, 1.05) 0.1s forwards;
+  right: 3%;
+  /* Moved to right */
+}
+
+/* فورم 1 - ظاهر على اليمين */
+.rs-step1 {
+  right: 3%;
+  z-index: 3;
+  pointer-events: auto;
+}
+
+.rs-container.active .rs-step1 {
+  transform: translateX(-120px);
+  opacity: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* فورم 2 - مخفي على اليسار */
+.rs-step2 {
+  left: 3%;
+  opacity: 0;
+  z-index: 2;
+  transform: translateX(-80px);
+  pointer-events: none;
+}
+
+.rs-container.active .rs-step2 {
+  transform: translateX(0);
+  opacity: 1;
+  z-index: 4;
+  pointer-events: auto;
+}
+
+/* الشعار */
+.rs-logo {
+  left: 3%;
+  /* Moved to left */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  pointer-events: none;
+  transition: transform 0.9s cubic-bezier(0.68, -0.15, 0.27, 1.05);
+}
+
+.rs-container.active .rs-logo {
+  transform: translateX(-125%);
+}
+
+.rs-logo-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.rs-logo-panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.45s ease, transform 0.9s cubic-bezier(0.68, -0.15, 0.27, 1.05);
+}
+
+.rs-logo-right {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.rs-logo-left {
+  opacity: 0;
+  transform: scale(0.92);
+}
+
+.rs-container.active .rs-logo-right {
+  opacity: 0;
+  transform: scale(0.92);
+}
+
+.rs-container.active .rs-logo-left {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.rs-logo-img {
+  width: 220px;
+  height: 220px;
+  object-fit: contain;
+  filter: brightness(1.2);
+}
+
+.rs-step1,
+.rs-step2,
+.rs-logo,
+.rs-logo-panel,
+.rs-logo-img {
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.box-title {
+  color: white;
+  font-size: 26px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.form-group {
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  color: white;
+  margin-bottom: 6px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  font-size: 13px;
+  outline: none;
+  text-align: right;
+}
+
+.form-group input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.remember-me {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  color: white;
+  font-size: 13px;
+  width: 100%;
+  justify-content: flex-end;
+}
+
+.remember-me input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.remember-me input[type="checkbox"]:checked {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: white;
+}
+
+.login-buttons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+  width: 100%;
+}
+
+.btn-login-submit,
+.btn-register {
+  flex: 1;
+  background: #2c2c2c91;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.btn-login-submit:hover {
+  background: #efebeb91;
+}
+
+.btn-register:hover {
+  background: #1a1a1a;
+}
+
+.social-icons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 14px;
+  color: white;
+  cursor: pointer;
+}
+
+.social-icons svg:hover {
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+.custom-select {
+  position: relative;
+  width: 100%;
+}
+
+.custom-select-btn {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-direction: row-reverse;
+  font-family: inherit;
+}
+
+.custom-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  left: 0;
+  background: rgba(40, 35, 30, 0.95);
+  border-radius: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 4px 0;
+  z-index: 100;
+}
+
+.custom-dropdown li {
+  padding: 9px 14px;
+  font-size: 13px;
+  color: white;
+  cursor: pointer;
+  text-align: right;
+  transition: background 0.15s;
+}
+
+.custom-dropdown li:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.date-input-wrapper {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 0 14px;
+  gap: 8px;
+}
+
+.date-input-wrapper input {
+  background: none;
+  border: none;
+  padding: 10px 0;
+  color: white;
+  font-size: 13px;
+  outline: none;
+  width: 100%;
+  text-align: right;
+}
+
+.date-input-wrapper input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Provider Specific Styles */
+.provider-upload-box {
+  width: 100%;
+  height: 140px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 5px;
+}
+
+.provider-upload-box:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.upload-icon-main {
+  font-size: 40px;
+  color: white;
+  opacity: 0.8;
+}
+
+.terms-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin: 12px 0;
+  color: white;
+  direction: rtl;
+}
+
+.terms-row label {
+  font-size: 13px;
+  cursor: pointer;
+}

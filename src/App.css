@@ -1,0 +1,135 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #dad7d69a;
+}
+
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.12);
+  --glass-blur: blur(20px);
+  --border-glass: rgba(255, 255, 255, 0.2);
+  --shadow-soft: rgba(0, 0, 0, 0.2);
+}
+
+
+/* ==============================
+   انميشن الظهور عند التمرير
+============================== */
+.animate {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.animate.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ==============================
+   إصلاح تعبئة المتصفح التلقائية (Autofill Fix)
+   للحفاظ على التصميم الزجاجي
+============================== */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px rgba(255, 255, 255, 0.2) inset !important;
+  -webkit-text-fill-color: white !important;
+  backdrop-filter: blur(10px) !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+input::placeholder {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+/* ==============================
+   نظام الأزرار العالمي (Global Button System)
+   بناءً على تصاميم الصفحة الرئيسية
+============================== */
+
+/* زر تسجيل الدخول (Style 1) - زجاجي شفاف فاتح */
+.btn-login-global {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-top: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  padding: 10px 24px;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn-login-global:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.1) 100%);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  color: white;
+}
+
+/* حالة التنشيط لأزرار النقل */
+.btn-login-global.active-bus {
+  background: linear-gradient(135deg, rgba(109, 106, 75, 0.9) 0%, rgba(109, 106, 75, 0.6) 100%);
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 8px 20px rgba(109, 106, 75, 0.3);
+}
+
+/* زر ابدأ رحلتك (Style 2) - زجاجي داكن بيج */
+.btn-start-global {
+  background: linear-gradient(135deg, rgba(109, 106, 75, 0.8) 0%, rgba(109, 106, 75, 0.4) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  padding: 10px 24px;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn-start-global:hover {
+  background: linear-gradient(135deg, rgba(109, 106, 75, 0.95) 0%, rgba(109, 106, 75, 0.55) 100%);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  color: white;
+}
+
+/* حالات التنسيق لتبويبات الفلترة */
+.active-tab-glow {
+  opacity: 1 !important;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.6) !important;
+}
+
+.inactive-tab {
+  opacity: 0.65;
+  cursor: pointer;
+}
+
+.inactive-tab:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}

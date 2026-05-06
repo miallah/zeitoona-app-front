@@ -1,0 +1,119 @@
+.notifications-page-wrapper {
+  direction: rtl;
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  overflow-x: hidden;
+}
+
+.notifications-container {
+  max-width: 1000px;
+  margin: -100px auto 60px;
+  padding: 0 20px;
+  position: relative;
+  z-index: 100;
+}
+
+.notifications-card {
+  border-radius: 40px;
+  padding: 40px;
+  min-height: 400px;
+}
+
+.notifications-card h2 {
+  font-size: 26px;
+  color: #615e41;
+  margin-bottom: 30px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.notifications-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Empty State Styling */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  text-align: center;
+  color: #888;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 25px;
+  border: 1px dashed rgba(97, 94, 65, 0.3);
+}
+
+.empty-icon {
+  font-size: 70px;
+  color: #c9c9c9;
+  margin-bottom: 20px;
+  opacity: 0.7;
+}
+
+.empty-state h3 {
+  font-size: 24px;
+  color: #615e41;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.empty-state p {
+  font-size: 16px;
+  color: #777;
+}
+
+/* Notification Item Styling (For Future Use) */
+.notification-item {
+  padding: 20px 30px;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  transition: transform 0.3s ease, background 0.3s ease;
+  cursor: pointer;
+}
+
+.notification-item:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.notification-icon {
+  width: 50px;
+  height: 50px;
+  background: rgba(97, 94, 65, 0.15);
+  color: #615e41;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.notification-text p {
+  font-size: 16px;
+  color: #333;
+  margin: 0 0 5px 0;
+  font-weight: 500;
+}
+
+.notification-text .time {
+  font-size: 13px;
+  color: #888;
+}
+
+@media (max-width: 768px) {
+  .notifications-card {
+    padding: 25px;
+  }
+  
+  .empty-state {
+    padding: 50px 20px;
+  }
+}

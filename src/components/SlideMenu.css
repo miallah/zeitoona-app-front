@@ -1,0 +1,193 @@
+/* ==============================
+   الأنماط العامة للقائمة الجانبية (Global Drawer Menu)
+============================== */
+
+/* الطبقة المغبشة (Overlay) */
+.global-slide-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 99998; /* عالي جداً ليكون فوق كل شيء */
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s ease;
+}
+
+.global-slide-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* القائمة نفسها (Drawer) */
+.global-slide-menu {
+  position: fixed;
+  top: 0;
+  right: -320px; /* مخفية في البداية */
+  width: 300px;
+  max-width: 80vw; /* للتوافق مع الشاشات الصغيرة جداً */
+  height: 100vh;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
+  backdrop-filter: blur(25px) saturate(200%);
+  -webkit-backdrop-filter: blur(25px) saturate(200%);
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.3);
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 20px;
+  transition: right 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  overflow-y: auto; /* يسمح بالتمرير داخل المنيو إذا كانت العناصر كثيرة */
+}
+
+.global-slide-menu.open {
+  right: 0;
+}
+
+/* زر الإغلاق */
+.slide-menu-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 30px;
+}
+
+.close-icon {
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.close-icon:hover {
+  transform: rotate(90deg) scale(1.1);
+}
+
+/* القوائم والروابط */
+.slide-menu-content {
+  flex: 1;
+}
+
+.slide-menu-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* عناصر المنيو */
+.menu-item-container {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.menu-item-container.active > .menu-item-header {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.05) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.menu-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  cursor: pointer;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.menu-item-header:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transform: translateX(-5px);
+}
+
+.menu-item-title {
+  color: white;
+  font-size: 18px;
+  font-weight: 500;
+  flex: 1;
+}
+
+.submenu-toggle {
+  color: white;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  transition: background 0.3s ease;
+}
+
+.submenu-toggle:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* القائمة الفرعية (Accordion) */
+.submenu-container {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease-in-out;
+  padding-right: 15px;
+  border-right: 2px solid rgba(255, 255, 255, 0.1);
+  margin-right: 15px;
+}
+
+.submenu-container.open {
+  max-height: 1000px; /* قيمة كبيرة بما يكفي لظهور العناصر */
+}
+
+.submenu-links {
+  list-style: none;
+  padding: 10px 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.submenu-links li.menu-item-container {
+  margin: 0;
+}
+
+.submenu-links .menu-item-header {
+  padding: 8px 15px;
+}
+
+.submenu-links .menu-item-title {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.submenu-links .menu-item-header:hover .menu-item-title {
+  color: white;
+}
+
+/* تخصيص الـ Scrollbar ليكون متناسق مع التصميم الزجاجي */
+.global-slide-menu::-webkit-scrollbar {
+  width: 6px;
+}
+
+.global-slide-menu::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.global-slide-menu::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+}
+
+.global-slide-menu::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
